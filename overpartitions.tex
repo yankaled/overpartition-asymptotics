@@ -1,0 +1,434 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Asymptotics for overpartitions with parts separated by parity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\oo}{\mathrm{o}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\iu}{\mathrm{i}}
+\newcommand{\Pp}{\mathcal{P}}
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\ep}{\varepsilon}
+\allowdisplaybreaks
+\title{\vspace{-2em}Asymptotics for overpartitions with parts\\ separated by parity}
+\author{}
+\date{\vspace{-3em}}
+\AddToHookNext{shipout/foreground}{%
+  \put(0,-\dimexpr\paperheight-14pt\relax){\makebox[\paperwidth][c]{%
+    \normalfont\sffamily\scriptsize
+    This work was developed with assistance from OpenAI Codex (GPT-6.3 Astra). Corrections are welcome.\quad
+    \href{https://github.com/yankaled/overpartition-asymptotics/tree/v1.0.0}{v1.0.0}}}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine asymptotic equivalents for all sixteen overpartition counts
+in Question~(1) of Bringmann, Cossaboom and Craig.
+The largest part in the lower parity class splits the generating function
+into products. For each product a long block of available parts localizes
+Fourier inversion at $1$ and $-1$. The second point produces a parity-dependent leading
+constant in two cases. The same argument gives the precise growth rates
+of the two ratios asked for by Alanazi, Kalita, Mahanta and Saikia.
+\end{abstract}
+\section{The sixteen families}
+An overpartition is a partition in which the first occurrence of each
+part size may be marked. Choose a lower parity $p\in\{\ee,\oo\}$ (even
+or odd) and write $p'$ for the opposite parity. Every part of parity $p$
+must be smaller than every part of parity $p'$. Either class may be empty.
+Each class is unrestricted ($U$) or distinct ($D$). The standard rule
+allows marks in both classes. The modified rule allows them only in
+unrestricted classes. Bringmann, Cossaboom and Craig~\cite[\S5, Question~(1)]{BCC}
+ask for the growth rates of these sixteen counts.
+
+Give each \emph{occupied size} weight $b$ in an unrestricted class and
+$a$ in a distinct class. The local generating functions are
+\[
+ U(x)=1+\frac{b x}{1-x},\qquad D(x)=1+a x,\qquad b\ge1,\quad 0<a\le b.
+\]
+Write $\N_p(L,H;n)$ for the resulting weighted count with lower type
+$L$ and higher type $H$. Thus $\N_{\ee}(U,D;n)$ with $(a,b)=(2,2)$
+is $\overline p_{\mathrm{eu}}^{\mathrm{od}}(n)$ of~\cite{BCC}.
+Choosing $(a,b)=(1,2)$ gives $\underline p_{\mathrm{eu}}^{\mathrm{od}}(n)$.
+Taking $(1,1)$ recovers the ordinary partition counts with both pure
+classes allowed, studied in~\cite{BCN}.
+
+For $W\in\{U,D\}$ put
+\begin{align}
+ f_W(s)&=\log W(e^{-s}),\qquad
+ A_W=\frac12\int_0^\infty f_W(s)\,\dd s,\qquad
+ t_W=\sqrt{A_W/n},\label{eq:parameters}\\
+ \K_{W,p}(n)&=
+ C_{W,p}(t_W)\frac{t_W^{3/2}}{2\sqrt{\pi A_W}}
+ \exp(2\sqrt{A_Wn}), \label{eq:scale}\\
+ (C_{U,\ee}, C_{U,\oo})&=\left(\sqrt{t/(\pi b)},1/\sqrt 2\right),\qquad
+ (C_{D,\ee}, C_{D,\oo})=\left((1+a)^{-1/2},1\right).\nonumber
+\end{align}
+For overpartitions $A_U=\pi^2/8$.
+For $a=1$, $A_D=\pi^2/24$, and for $a=2$,
+$A_D=\tfrac12\int_0^1\log(1+2x)\,\dd x/x$.
+Set
+\[
+ I_W=\frac12\int_0^\infty
+ \left(\sqrt{W(e^{-s})}-\frac{1}{\sqrt{W(e^{-s})}}\right)\dd s.
+\]
+Then $I_D=\sqrt{1+a}-1$. Substituting $x=e^{-s}$ gives
+$I_U=\frac b2\int_0^1[(1-x)(1+(b-1)x)]^{-1/2}\dd x$,
+equal to $\pi/2$ for $b=2$ and $1$ for $b=1$.
+
+\begin{theorem}\label{thm:main}
+For fixed $b\ge1$ and $0<a\le b$, as $n$ tends to infinity the weighted
+counts have the following equivalents. In each row $t=t_W$ for the $W$
+in the indicated scale $\K_{W,\cdot}$.
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+(L,H)&\text{Condition}&\text{Equivalent of }\N_p(L,H;n)\\
+\midrule
+(W,W)&\text{either parity}&\K_{W,p}(n)\,I_W/t\\[2pt]
+(D,U)&p=\ee&\K_{U,\oo}(n)\\[2pt]
+(D,U)&p=\oo&2a^{n\bmod 2}\,\K_{U,\ee}(n)\\[2pt]
+(U,D)&a=b&\K_{U,p}(n)\,\sqrt{\pi b}/(2\sqrt{t})\\[2pt]
+(U,D)&a<b&\displaystyle\K_{U,p}(n)\left(\frac{b}{b-a}
+ +\ind_{p=\ee}(-1)^n\frac{b}{b+a}\right)\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+In the modified family $\underline p_{\mathrm{eu}}^{\mathrm{od}}$
+the factor multiplying $\K_{U,\ee}$ equals $8/3$ for even $n$ and
+$4/3$ for odd $n$. In the standard family
+$\overline p_{\mathrm{od}}^{\mathrm{eu}}$ these factors are $2$ and $4$.
+The pure even products have a second peak at $-1$. In the first example
+it partly survives because the typical number of upper odd parts stays
+bounded. In the second example the leading contributions have either
+no lower parts or a single $1$.
+
+\section{Products and Fourier estimates}
+For $r=e^{-t}$ with $t>0$, write
+\[
+ \Pp_{W,p}(q)=\prod_{j\in p}W(q^j),\qquad
+ T_m(q)=(L(q^m)-1)
+ \prod_{\substack{j\in p\\j<m}}L(q^j)
+ \prod_{\substack{j\in p'\\j>m}}H(q^j).
+\]
+Throughout, $j\in p$ ranges over positive integers of parity $p$.
+Put $T_0=\Pp_{H,p'}$. Sorting by the largest lower part $m$ gives
+\begin{equation}\label{eq:split}
+ \sum_{n\ge0}\N_p(L,H;n)q^n=T_0(q)+\sum_{m\in p}T_m(q).
+\end{equation}
+This decomposition follows the counting definitions of \cite[\S1]{BCC}.
+Some displayed series there differ from those definitions.
+In the first display of \cite[\S3.7]{BCC}, the term for no even parts
+should be $\Pp_{U,\oo}$, since all remaining parts are odd.
+This gives coefficient $2$ at $q$, whereas the printed even product gives zero.
+In the first displays of \cite[\S\S4.2--4.3]{BCC}, the factors $2$
+multiplying the sums over a nonempty distinct lower class should be $1$,
+since the largest such part cannot be marked under the modified rule.
+For instance, $\underline p_{\mathrm{od}}^{\mathrm{eu}}(1)=1$
+and $\underline p_{\mathrm{ed}}^{\mathrm{ou}}(2)=3$ by direct counting.
+
+The pure products satisfy
+\begin{equation}\label{eq:pure}
+ \Pp_{W,p}(e^{-t})\sim C_{W,p}(t)e^{A_W/t}.
+\end{equation}
+Indeed for $c\ge0$, Euler--Maclaurin gives
+\[
+ \sum_{j\ge1}\log(1+c e^{-2jt})=
+ \frac{1}{2t}\int_0^\infty \log(1+c e^{-s})\,\dd s
+ -\tfrac12\log(1+c)+O(t).
+\]
+For $U$ also use the classical eta product estimate
+$\prod_{j\ge1}(1-e^{-2jt})^{-1}\sim\sqrt{t/\pi}\,e^{\pi^2/(12t)}$
+from the modular transformation of Dedekind's eta function
+\cite[Lemma~2.2]{BCN}. Dividing the all-size product by the even product
+gives the odd product.
+
+\begin{lemma}\label{lem:fourier}
+Let $T$ be any product in~\eqref{eq:split}, including $T_0$.
+Uniformly in $m$ and the coefficient index $n$,
+\begin{equation}\label{eq:bound}
+ [q^n]T(q)\ll e^{nt}t^{3/2}T(r).
+\end{equation}
+In Fourier inversion one may restrict to arcs of radius $B t^{3/2}$
+about angles $0,\pi$, with error bounded by the right side
+of~\eqref{eq:bound} times a quantity tending to zero as $t\to0$
+and then $B\to\infty$. If $T$ contains all factors of odd sizes
+in $[\alpha/t,\beta/t]$ for fixed $0<\alpha<\beta$, the arc at $\pi$
+is negligible. These assertions also hold with a fixed number of
+initial factors removed or monomials inserted.
+\end{lemma}
+
+\begin{proof}
+A free factor of size $j$ with $jt$ bounded above and away from zero,
+after normalization by its value at $r$, has coefficients at multiplicities
+$0$ and $1$ bounded below by a positive constant. Squaring its modulus
+shows that at angle $\theta$ it contributes at most
+$\exp(-c\sin^2(j\theta/2))$ for some $c>0$. All other normalized factors
+have modulus at most one. If $mt\ge3$, take the lower sizes with
+$1\le jt\le2$. Otherwise take the higher sizes with $4\le jt\le5$.
+In either case there are $M\asymp1/t$ consecutive sizes of one parity,
+with step two. For $\delta=\operatorname{dist}(\theta,\pi\mathbb Z)$,
+\[
+ \sum_j\sin^2(j\theta/2)\ \ge\
+ \frac12\left(M-\left|\frac{\sin(M\delta)}{\sin\delta}\right|\right)
+ \ \gg\ M\min(1,M^2\delta^2).
+\]
+At $\delta=0$ the quotient is read by continuity.
+For $M\delta\le1$, the last estimate follows by summing
+$1-\cos(2h\delta)\gg h^2\delta^2$ over pair differences in the
+squared geometric sum. For $1\le M\delta\le4$ use
+$\sup_{1\le x\le4}|\sin x|/x<1$ and $\sin\delta\sim\delta$.
+For $M\delta\ge4$ use $\sin\delta\ge2\delta/\pi$.
+Integrating the resulting Gaussian bound near the two peaks and the
+exponentially small bound elsewhere proves the assertion. On a fixed
+scaled arc at $\pi$, odd sizes in the stated interval have
+$\sin^2(j\theta/2)=1+o(1)$ uniformly, which removes that peak.
+\end{proof}
+
+For use at the main arc take $t=t_W$, $\theta=u t^{3/2}$ and
+$z=t-\iu\theta$. Uniformly for bounded real $u$,
+\begin{equation}\label{eq:gauss}
+ e^{-\iu n\theta}\frac{\Pp_{W,p}(e^{-z})}{\Pp_{W,p}(r)}
+ \longrightarrow e^{-A_W u^2}.
+\end{equation}
+To see this, put $G(t)=\log\Pp_{W,p}(e^{-t})$.
+Riemann sums of $s f'_W(s)$ and $s^2 f''_W(s)$, followed by integration
+by parts, give
+\[
+ G'(t)=-A_W/t^2+O(1/t),\qquad
+ G''(t)=2A_W/t^3+O(1/t^2).
+\]
+The two integrands extend smoothly at $0$ and have integrable derivatives,
+so the errors in the unscaled sums are bounded.
+In a sufficiently narrow sector around the positive real axis the factors
+have no zeros or poles except at the origin. There
+$f_W'''(w)=O(|w|^{-3})$ for small $w$ and $O(e^{-\Re w})$ for large $w$.
+Consequently $G'''(z)=O(t^{-4})$ on the segment from $t$ to $z$.
+Taylor expansion proves~\eqref{eq:gauss}.
+
+In particular, if a product $T$ divided by $\Pp_{W,p}$ has the same
+value up to a relative $o(1)$ at $e^{-z}$ and $r$ on all bounded
+$u$-intervals, the contribution around $0$ is asymptotic to
+\begin{equation}\label{eq:local}
+ \frac{e^{nt}t^{3/2}}{2\sqrt{\pi A_W}}\,T(r)
+ \sim\K_{W,p}(n)\frac{T(r)}{\Pp_{W,p}(r)}.
+\end{equation}
+This follows by integrating~\eqref{eq:gauss} and applying
+Lemma~\ref{lem:fourier} outside the bounded scaled arcs.
+All such statements are uniform if the corresponding ratios converge
+uniformly. A pure even product contributes an equal amount times $(-1)^n$
+at $\pi$. Multiplication by $q^\ell$ replaces this sign by $(-1)^{n-\ell}$.
+A fixed number of omitted factors causes no difficulty at $0$ since
+$z/t\to1$.
+
+\section{The distribution of the largest lower part}
+We prove Theorem~\ref{thm:main}. First consider $L=W$ and divide the
+summand for $m>0$ in~\eqref{eq:split} by $\Pp_{W,p}$. For $s=mt$
+and $y=e^{-s}$, its value at $r$ is
+\begin{equation}\label{eq:ratio}
+ \frac{T_m(r)}{\Pp_{W,p}(r)}
+ =\left(1-\frac{1}{W(y)}\right)
+ E_W(s,t)\prod_{h\ge0}\frac{H(y r^{2h+1})}{W(y r^{2h+1})},
+ \quad
+ E_W(s,t)=\prod_{h\ge0}\frac{W(y r^{2h+1})}{W(y r^{2h+2})}.
+\end{equation}
+As $f_W$ is decreasing and convex on $(0,\infty)$, the log of each
+factor of $E_W$ is at most half the drop of $f_W$ across the surrounding
+interval of length $2t$. Hence
+\begin{equation}\label{eq:alternating}
+ 1\le E_W(s,t)\le \sqrt{W(y)},\qquad
+ E_W(s,t)\sim\sqrt{W(y)} \quad (s\text{ in compact subsets of }(0,\infty)).
+\end{equation}
+The asymptotic also holds for $E_W(mz,z)$ with the same real right side
+for bounded $u$ as above. Indeed the difference of the log sum from
+$\tfrac12 f_W(mz)$ is a sum of second differences, bounded by
+$O(|z|^2\sum_{h\ge0}e^{-(m+2h)t})=O(t)$ on those compact sets, and
+$mz=mt+o(1)$.
+
+\subsection{The same rule on both classes}
+For $L=H=W$ the product after $E_W$ is one. By~\eqref{eq:alternating}
+the ratio in~\eqref{eq:ratio} tends to
+$\sqrt{W(y)}-1/\sqrt{W(y)}$ uniformly on compact $s$-intervals, both
+at $r$ and on the main arc. Each such interval keeps a block of odd
+sizes available below or above the cut, so Lemma~\ref{lem:fourier}
+removes the peak at $\pi$. The limit also bounds the real ratio from
+above, and is $O(s^{-1/2})$ near zero and $O(e^{-s})$ near infinity.
+These bounds give uniformly small tails in the Riemann sums with mesh
+$2t$ after multiplication by $2t$. By~\eqref{eq:bound} the same
+truncation works for the coefficients. Thus~\eqref{eq:local} and a
+Riemann sum yield $\K_{W,p}(n)I_W/t$. The term $T_0$ is negligible
+since $\Pp_{W,p'}(r)/\Pp_{W,p}(r)=O(t^{-1/2})$.
+
+\subsection{Distinct lower parts}
+For $L=D$, $H=U$ divide instead by the pure upper product. We have
+\begin{equation}\label{eq:small}
+ \frac{T_m(r)}{\Pp_{U,p'}(r)}
+ =a r^m\,\frac{\prod_{j\in p,\ j<m}D(r^j)}
+                 {\prod_{j\in p',\ j<m}U(r^j)}.
+\end{equation}
+For fixed $m$, write $k=\lfloor m/2\rfloor$. The denominator has $k$
+factors, so this ratio is $O_m(t^k)$. In fact for any fixed integer
+$K\ge1$ the sum over $k\ge K$ is $O_K(t^{K-1})$.
+Pair each numerator factor at $j$ with the denominator factor at
+$j+1$. For $p=\ee$ there is one extra denominator factor at $1$.
+Every pair satisfies
+\[
+ \frac{D(r^j)}{U(r^{j+1})}
+ \le e^t\,\frac{D(r^{j+1})}{U(r^{j+1})}\le e^t.
+\]
+The first $K$ denominator sizes, paired or unpaired, give a combined
+$O_K(t^K)$, and $r^m e^{kt}\le e^{-mt/2}$. Summation proves the bound.
+In particular $k\ge1$ contributes $O(t)$ relative to the pure product
+by treating $k=1$ separately. By Lemma~\ref{lem:fourier} this remains
+negligible for coefficients on the scale $\K_{U,p'}$.
+
+For $p=\ee$ only $T_0$ remains, giving $\K_{U,\oo}$. For $p=\oo$
+the two remaining terms sum to $(1+a q)\Pp_{U,\ee}(q)$.
+The pure even product contributes twice its main arc for even indices
+and vanishes at odd indices. Formula~\eqref{eq:local} gives the stated
+$2a^{n\bmod 2}$ factor.
+
+\subsection{Unrestricted lower parts}
+Now $L=U$, $H=D$ and $t=t_U$. The empty lower class has exponentially
+smaller weight since $A_D<A_U$. Define $k,c$ by
+\[
+ (k,c)=
+ \begin{cases}
+ (1,b-a),& a<b,\\
+ (2,b),& a=b.
+ \end{cases}
+\]
+Then $\Delta(x)=\log U(x)-\log D(x)=c x^k+O(x^{k+1})$ near zero
+and $\Delta(x)\ge c_0 x^k$ on $0<x<1$ for some $c_0>0$, by positivity,
+continuity and divergence at $1$.
+In~\eqref{eq:ratio} the last product is
+$\exp(-\sum_{h\ge0}\Delta(y r^{2h+1}))$. Thus for some $c_1>0$
+\begin{equation}\label{eq:tail}
+ 0\le\frac{T_m(r)}{\Pp_{U,p}(r)}
+ \ll \frac{y}{\sqrt{1-y}}\,\exp(-c_1 y^k/t).
+\end{equation}
+The mass is concentrated where $v=y/t^{1/k}$ is of order one.
+More precisely, after division by $t^{1/k-1}$, the sum over
+$v$ outside $[\ep,R]$ is arbitrarily small for small $\ep$ and large $R$,
+in the limit $t\to0$. Indeed $y\ge1/2$ contributes
+$O(t^{-1}e^{-c_2/t})$ by summing $(mt)^{-1/2}$ in that range.
+For $y<1/2$ use $v_m-v_{m+2}=(1-e^{-2t})v_m$. The bound becomes a
+constant times a right-endpoint sum for $e^{-c_1 v^k}$, a decreasing
+integrable function. This controls both tails, and~\eqref{eq:bound}
+gives the same truncation for coefficients on the corresponding scale.
+
+Uniformly on $\ep\le v\le R$ and bounded $u$, we have
+$m\theta=O(\sqrt t\log(1/t))$, so $e^{-mz}\sim y$. In the complex
+version of~\eqref{eq:ratio}, $\log E_U(mz,z)=O(y)$ by summing the first
+differences, each bounded by $O(|z|y e^{-2ht})$. Moreover
+\[
+ \sum_{h\ge0}\Delta(e^{-(m+2h+1)z})
+ =c\,\frac{e^{-k(m+1)z}}{1-e^{-2kz}}+O(y^{k+1}/t)
+ =\frac{c v^k}{2k}+o(1).
+\]
+With $d=c/(2k)$ this yields
+\begin{equation}\label{eq:mainmass}
+ \frac{T_m(e^{-z})}{\Pp_{U,p}(e^{-z})}
+ \sim b\,y\,e^{-d v^k}.
+\end{equation}
+If $p=\oo$, lower odd sizes eliminate the second peak. If $p=\ee$,
+the lower product is unchanged under $q\mapsto-q$, while all higher
+sizes are odd. Hence
+\begin{align*}
+ \log\frac{T_m(-e^{-z})}{T_m(e^{-z})}
+ &=\sum_{h\ge0}\log\frac{1-a e^{-(m+2h+1)z}}{1+a e^{-(m+2h+1)z}}\\
+ &=-2a\frac{e^{-(m+1)z}}{1-e^{-2z}}+O(y^3/t)
+ =-\frac{a y}{t}(1+o(1)).
+\end{align*}
+The logarithms here are the branches near $1$ for the individual
+ratios. For $k=2$ the ratio tends to zero in modulus.
+For $k=1$ it tends to $e^{-a v}$ and Fourier inversion adds a sign
+$(-1)^n$.
+
+By~\eqref{eq:local} and~\eqref{eq:mainmass}, summing over $m$ with
+the mesh $v_m-v_{m+2}\sim2t v_m$ gives
+\[
+ \frac{\N_p(U,D;n)}{\K_{U,p}(n)}
+ \sim \frac b2\,t^{1/k-1}
+ \int_0^\infty e^{-d v^k}
+ \left(1+\ind_{p=\ee,\,k=1}(-1)^n e^{-a v}\right)\dd v.
+\]
+For $k=2$ the integral is $\sqrt{\pi/b}$. For $k=1$ its terms integrate
+to $2/(b-a)$ and, when present, $(-1)^n2/(b+a)$. This proves all
+rows of Theorem~\ref{thm:main}.\hfill$\square$
+
+\section{Two ratios for ordinary partitions}
+In the notation of Alanazi, Kalita, Mahanta and Saikia~\cite{AKMS},
+$p^{zw}_{xy}$ counts ordinary partitions with the lower class $xy$
+and upper class $zw$. The letters $\mathrm{u},\mathrm{d}$ indicate
+unrestricted and distinct parts, and $q^{zw}_{xy}$ further forbids $1$.
+In their Convention~(A) the lower class must be nonempty except when it
+is unrestricted even. Their Proposition~10.5 shows that the next two
+ratios diverge. Remark~10.6 asks for their precise asymptotics.
+\begin{corollary}\label{cor:ratios}
+In Convention~(A),
+\begin{align*}
+ \frac{p^{\mathrm{ed}}_{\mathrm{ou}}(n)}
+      {p^{\mathrm{ou}}_{\mathrm{ed}}(n)}
+ &\sim\frac{\sqrt2\,3^{3/4}}{\pi}\,n^{3/4},\\
+ \frac{q^{\mathrm{od}}_{\mathrm{eu}}(n)}
+      {q^{\mathrm{eu}}_{\mathrm{od}}(n)}
+ &\sim\begin{cases}
+ \displaystyle\frac{3^{3/4}}{2\sqrt2\,\pi}\,n^{3/4},&n\text{ odd},\\[4pt]
+ \displaystyle\frac{3^{5/4}}{4\sqrt2\,\pi^2}\,n^{5/4},&n\text{ even}.
+ \end{cases}
+\end{align*}
+\end{corollary}
+\begin{proof}
+Use $a=b=1$, $A_U=\pi^2/12$, $t=\pi/\sqrt{12n}$ and abbreviate
+$K_p=\K_{U,p}(n)$. By Theorem~\ref{thm:main} the numerators are
+asymptotic to $K_{\oo}\sqrt\pi/(2\sqrt t)$ and
+$K_{\ee}\sqrt\pi/(2\sqrt t)$, respectively. Omitting partitions into
+distinct even parts from the first and those with a $1$ from the second
+has exponentially small cost. Indeed a $1$ in the latter forces all parts
+to be distinct odd, and $A_D<A_U$.
+
+For the denominators use~\eqref{eq:small} without $T_0$.
+For $p^{\mathrm{ou}}_{\mathrm{ed}}$ the leading lower block is $\{2\}$.
+Its product is $q^2(1-q)\Pp_{U,\oo}(q)$, so its coefficient is
+asymptotic to $t K_{\oo}$. For $q^{\mathrm{eu}}_{\mathrm{od}}$ we must
+exclude $1$. For odd $n$ the first possible lower block is $\{3\}$.
+For even $n$ there must be an even number of odd parts, so the first
+block is $\{3,5\}$. Their products are respectively
+\[
+ q^3(1-q^2)\Pp_{U,\ee}(q),\qquad
+ q^8(1-q^2)(1-q^4)\Pp_{U,\ee}(q).
+\]
+By~\eqref{eq:local}, including the second peak, the coefficients on the
+corresponding parities are asymptotic to $4t K_{\ee}$ and $16t^2 K_{\ee}$.
+In all three cases the displayed block is the only compatible block at
+its largest size. Larger sizes contribute a lower order by the bound
+after~\eqref{eq:small}: if the first block has $k=k_0$, treat $k_0+1$
+separately and use $K=k_0+2$ in the tail estimate. Restrictions on the
+blocks only decrease these coefficients. Division gives the result.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{AKMS}
+A.~M. Alanazi, G.~Kalita, P.~J. Mahanta and M.~P. Saikia,
+\emph{Inequalities and parity biases involving partitions with parts
+separated by parity}, \href{https://arxiv.org/abs/2611.38934v1}{arXiv:2611.38934v1} (2026).
+\bibitem{BCC}
+K.~Bringmann, C.~Cossaboom and W.~Craig,
+\emph{Overpartitions with parts separated by parity},
+Canad. Math. Bull. \textbf{69} (2026), 1043--1053.
+\href{https://doi.org/10.4153/S0008439525101616}{doi:10.4153/S0008439525101616}.
+\bibitem{BCN}
+K.~Bringmann, W.~Craig and C.~Nazaroglu,
+\emph{On the asymptotic behavior for partitions separated by parity},
+Electron. J. Combin. \textbf{32} (2025), Paper 1.2.
+\href{https://doi.org/10.37236/12886}{doi:10.37236/12886}.
+\end{thebibliography}
+\end{document}
